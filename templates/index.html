@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌦️ Prediksi Suhu Udara Harian</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="main-container">
+        <!-- Header Section -->
+        <div class="header-section">
+            <h1>🌤️ Prediksi Suhu Udara Harian</h1>
+            <p class="subtitle">Sistem Prediksi Suhu Menggunakan LSTM Neural Network</p>
+        </div>
+
+        <!-- Prediction Form Section -->
+        <div class="prediction-section">
+            <div class="card">
+                <h2>🔮 Buat Prediksi</h2>
+                <p class="desc">Masukkan suhu hari ini (°C) untuk memprediksi suhu udara besok.</p>
+
+                <form method="POST" action="/predict">
+                    <div class="input-group">
+                        <input type="number" step="0.1" name="suhu" required placeholder="Contoh: 32.5" min="0" max="50">
+                        <span class="input-unit">°C</span>
+                    </div>
+                    <button type="submit">🔮 Prediksi Sekarang</button>
+                </form>
+
+                {% if error %}
+                <div class="error">⚠️ {{ error }}</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Historical Chart Section -->
+        {% if historical_chart %}
+        <div class="chart-section">
+            <div class="chart-card">
+                <h2>📈 Grafik Historis 60 Hari Terakhir</h2>
+                <div id="historicalChart" class="plotly-chart"></div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Features Section -->
+        <div class="features-section">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3>LSTM Neural Network</h3>
+                    <p>Menggunakan teknologi deep learning untuk prediksi yang akurat</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Data Historis</h3>
+                    <p>Berdasarkan data suhu harian Delhi selama bertahun-tahun</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Prediksi Real-time</h3>
+                    <p>Hasil prediksi langsung dengan visualisasi interaktif</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Render historical chart if available
+        {% if historical_chart %}
+        var historicalData = {{ historical_chart | safe }};
+        Plotly.newPlot('historicalChart', historicalData.data, historicalData.layout, {
+            responsive: true,
+            displayModeBar: true,
+            modeBarButtonsToRemove: ['pan2d', 'lasso2d', 'select2d']
+        });
+        {% endif %}
+
+        // Add smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

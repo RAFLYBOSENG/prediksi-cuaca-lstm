@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Prediksi Suhu Udara</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="main-container">
+        <!-- Header Section -->
+        <div class="header-section">
+            <h1>🌤️ Hasil Prediksi Suhu Udara</h1>
+            <p class="subtitle">Hasil Prediksi Menggunakan LSTM Neural Network</p>
+        </div>
+
+        {% if prediksi %}
+        <!-- Prediction Result Section -->
+        <div class="result-section">
+            <div class="result-card">
+                <div class="result-header">
+                    <h2>🔮 Prediksi Suhu Udara untuk Besok</h2>
+                </div>
+                <div class="result-content">
+                    <div class="prediction-value">
+                        <span class="temperature">{{ prediksi }}°C</span>
+                        <div class="prediction-details">
+                            <p class="input-info">Berdasarkan suhu hari ini: <strong>{{ input_user }}°C</strong></p>
+                            <div class="temperature-change">
+                                {% set change = (prediksi|float - input_user|float) %}
+                                {% if change > 0 %}
+                                    <span class="increase">↗️ Naik {{ "%.2f"|format(change) }}°C</span>
+                                {% elif change < 0 %}
+                                    <span class="decrease">↘️ Turun {{ "%.2f"|format(-change) }}°C</span>
+                                {% else %}
+                                    <span class="stable">→ Stabil</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Charts Section -->
+        <div class="charts-section">
+            {% if prediction_chart %}
+            <div class="chart-card">
+                <h2>🔮 Grafik Prediksi Interaktif</h2>
+                <div id="predictionChart" class="plotly-chart"></div>
+            </div>
+            {% endif %}
+
+            {% if historical_chart %}
+            <div class="chart-card">
+                <h2>📈 Grafik Historis 60 Hari Terakhir</h2>
+                <div id="historicalChart" class="plotly-chart"></div>
+            </div>
+            {% endif %}
+
+            <!-- Fallback matplotlib chart -->
+            <div class="chart-card">
+                <h2>📊 Grafik Statis (Fallback)</h2>
+                <img src="{{ plot_url }}" alt="Grafik Prediksi" class="plot-img">
+            </div>
+        </div>
+
+        <!-- Analysis Section -->
+        <div class="analysis-section">
+            <div class="analysis-card">
+                <h2>📋 Analisis Prediksi</h2>
+                <div class="analysis-grid">
+                    <div class="analysis-item">
+                        <div class="analysis-icon">🌡️</div>
+                        <h3>Suhu Input</h3>
+                        <p>{{ input_user }}°C</p>
+                    </div>
+                    <div class="analysis-item">
+                        <div class="analysis-icon">🔮</div>
+                        <h3>Prediksi Besok</h3>
+                        <p>{{ prediksi }}°C</p>
+                    </div>
+                    <div class="analysis-item">
+                        <div class="analysis-icon">📊</div>
+                        <h3>Perubahan</h3>
+                        <p>
+                            {% if change > 0 %}
+                                +{{ "%.2f"|format(change) }}°C
+                            {% elif change < 0 %}
+                                {{ "%.2f"|format(change) }}°C
+                            {% else %}
+                                0°C
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Actions Section -->
+        <div class="actions-section">
+            <div class="actions-card">
+                <a href="{{ url_for('home') }}" class="btn primary">🔙 Kembali ke Halaman Utama</a>
+                <button onclick="window.print()" class="btn secondary">🖨️ Cetak Hasil</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Render prediction chart if available
+        {% if prediction_chart %}
+        var predictionData = {{ prediction_chart | safe }};
+        Plotly.newPlot('predictionChart', predictionData.data, predictionData.layout, {
+            responsive: true,
+            displayModeBar: true,
+            modeBarButtonsToRemove: ['pan2d', 'lasso2d', 'select2d']
+        });
+        {% endif %}
+
+        // Render historical chart if available
+        {% if historical_chart %}
+        var historicalData = {{ historical_chart | safe }};
+        Plotly.newPlot('historicalChart', historicalData.data, historicalData.layout, {
+            responsive: true,
+            displayModeBar: true,
+            modeBarButtonsToRemove: ['pan2d', 'lasso2d', 'select2d']
+        });
+        {% endif %}
+
+        // Add animation to result card
+        document.addEventListener('DOMContentLoaded', function() {
+            const resultCard = document.querySelector('.result-card');
+            if (resultCard) {
+                resultCard.style.opacity = '0';
+                resultCard.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    resultCard.style.transition = 'all 0.6s ease';
+                    resultCard.style.opacity = '1';
+                    resultCard.style.transform = 'translateY(0)';
+                }, 100);
+            }
+        });
+    </script>
+</body>
+</html>

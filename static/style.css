@@ -1,0 +1,491 @@
+/* === Global Styles === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* === Main Container === */
+.main-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* === Header Section === */
+.header-section {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 40px 20px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+.header-section h1 {
+    font-size: 2.5em;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    font-size: 1.1em;
+    color: #666;
+    font-weight: 400;
+}
+
+/* === Card Styles === */
+.card, .chart-card, .result-card, .analysis-card, .actions-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.card:hover, .chart-card:hover, .result-card:hover, .analysis-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* === Prediction Section === */
+.prediction-section {
+    margin-bottom: 40px;
+}
+
+.card h2 {
+    color: #2c3e50;
+    font-size: 1.8em;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.desc {
+    color: #666;
+    margin-bottom: 25px;
+    text-align: center;
+    font-size: 1.05em;
+}
+
+/* === Input Group === */
+.input-group {
+    position: relative;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.input-group input {
+    width: 200px;
+    padding: 15px 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 15px;
+    font-size: 18px;
+    text-align: center;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.input-group input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+    outline: none;
+    transform: scale(1.05);
+}
+
+.input-unit {
+    margin-left: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #667eea;
+}
+
+/* === Buttons === */
+button, .btn {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 15px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+button:hover, .btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.btn.secondary {
+    background: linear-gradient(135deg, #f093fb, #f5576c);
+    box-shadow: 0 5px 15px rgba(240, 147, 251, 0.3);
+}
+
+.btn.secondary:hover {
+    box-shadow: 0 8px 25px rgba(240, 147, 251, 0.4);
+}
+
+/* === Result Section === */
+.result-section {
+    margin-bottom: 40px;
+}
+
+.result-card {
+    text-align: center;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+}
+
+.result-header h2 {
+    color: #2c3e50;
+    font-size: 1.8em;
+    margin-bottom: 20px;
+}
+
+.prediction-value {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.temperature {
+    font-size: 4em;
+    font-weight: 700;
+    color: #e74c3c;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.prediction-details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.input-info {
+    font-size: 1.1em;
+    color: #666;
+}
+
+.temperature-change {
+    font-size: 1.2em;
+    font-weight: 600;
+}
+
+.increase {
+    color: #e74c3c;
+}
+
+.decrease {
+    color: #3498db;
+}
+
+.stable {
+    color: #27ae60;
+}
+
+/* === Charts Section === */
+.charts-section, .chart-section {
+    margin-bottom: 40px;
+}
+
+.chart-card h2 {
+    color: #2c3e50;
+    font-size: 1.6em;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.plotly-chart {
+    width: 100%;
+    height: 500px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.plot-img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* === Features Section === */
+.features-section {
+    margin-bottom: 40px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.feature-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.feature-icon {
+    font-size: 3em;
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    color: #2c3e50;
+    font-size: 1.4em;
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    color: #666;
+    line-height: 1.6;
+}
+
+/* === Analysis Section === */
+.analysis-section {
+    margin-bottom: 40px;
+}
+
+.analysis-card h2 {
+    color: #2c3e50;
+    font-size: 1.6em;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.analysis-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
+}
+
+.analysis-item {
+    text-align: center;
+    padding: 20px;
+    background: rgba(102, 126, 234, 0.1);
+    border-radius: 15px;
+    transition: all 0.3s ease;
+}
+
+.analysis-item:hover {
+    transform: scale(1.05);
+    background: rgba(102, 126, 234, 0.2);
+}
+
+.analysis-icon {
+    font-size: 2.5em;
+    margin-bottom: 15px;
+}
+
+.analysis-item h3 {
+    color: #2c3e50;
+    font-size: 1.2em;
+    margin-bottom: 10px;
+}
+
+.analysis-item p {
+    color: #666;
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+/* === Actions Section === */
+.actions-section {
+    margin-bottom: 40px;
+}
+
+.actions-card {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* === Error Message === */
+.error {
+    background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+    font-weight: 600;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* === Responsive Design === */
+@media (max-width: 768px) {
+    .main-container {
+        padding: 10px;
+    }
+    
+    .header-section h1 {
+        font-size: 2em;
+    }
+    
+    .temperature {
+        font-size: 3em;
+    }
+    
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .analysis-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .actions-card {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .input-group input {
+        width: 150px;
+        font-size: 16px;
+    }
+    
+    .plotly-chart {
+        height: 400px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-section {
+        padding: 20px 15px;
+    }
+    
+    .card, .chart-card, .result-card, .analysis-card, .actions-card {
+        padding: 20px;
+    }
+    
+    .header-section h1 {
+        font-size: 1.8em;
+    }
+    
+    .temperature {
+        font-size: 2.5em;
+    }
+    
+    .input-group input {
+        width: 120px;
+        font-size: 14px;
+    }
+    
+    .plotly-chart {
+        height: 300px;
+    }
+}
+
+/* === Print Styles === */
+@media print {
+    body {
+        background: white;
+    }
+    
+    .main-container {
+        max-width: none;
+        padding: 0;
+    }
+    
+    .card, .chart-card, .result-card, .analysis-card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        break-inside: avoid;
+    }
+    
+    .actions-section {
+        display: none;
+    }
+    
+    .plotly-chart {
+        height: 400px;
+    }
+}
+
+/* === Loading Animation === */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* === Smooth Scrolling === */
+html {
+    scroll-behavior: smooth;
+}
+
+/* === Custom Scrollbar === */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #5a6fd8, #6a4190);
+}
